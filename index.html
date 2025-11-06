@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEMARANGan - Pariwisata & Kuliner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+    <style>
+        body { font-family: 'Roboto', sans-serif; }
+        
+        /* Animasi untuk card bergerak */
+        @keyframes slideCards {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .cards-container {
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+        }
+        
+        .sliding-cards {
+            display: flex;
+            animation: slideCards 80s linear infinite;
+            width: calc(300px * 20); /* 10 cards x 2 untuk seamless loop */
+        }
+        
+        .card-item {
+            width: 300px;
+            margin-right: 24px;
+            flex-shrink: 0;
+        }
+        
+        /* Pause animation on hover */
+        .cards-container:hover .sliding-cards {
+            animation-play-state: paused;
+        }
+        
+        /* Hover effects */
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #ef4444;
+            transition: color 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md fixed w-full top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center py-4 px-6">
+            <div class="text-2xl font-bold">
+                <span class="text-black">SEMARANG</span>
+                <span class="text-red-600">an</span>
+            </div>
+            <nav class="space-x-6">
+                <a href="#home" class="nav-link text-black font-semibold">Home</a>
+                <a href="#pariwisata" class="nav-link text-black font-semibold">Pariwisata</a>
+                <a href="#kuliner" class="nav-link text-black font-semibold">Kuliner</a>
+                <a href="#pesan" class="nav-link text-black font-semibold">Pesan</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+<section id="home" class="relative mt-16">
+  <!-- Background Image -->
+  <div class="relative h-screen w-full">
+    <img src="depan.jpg" alt="Beach with palm trees and mountains in the background" 
+         class="w-full h-full object-cover" />
+
+    <!-- Overlay hitam -->
+    <div class="absolute inset-0 bg-black opacity-50"></div>
+
+    <!-- Konten -->
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-4 z-10">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4">
+        Welcome to SEMARANG
+        <span class="text-red-400">an</span>
+      </h1>
+      <p class="text-xl md:text-2xl mb-8">Temukan tempat, makanan, dan budaya terbaik</p>
+      <a href="#pariwisata" 
+         class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full transition duration-300">
+        Jelajahi Sekarang
+      </a>
+    </div>
+  </div>
+</section>
+
+    <!-- Pariwisata Section -->
+    <section id="pariwisata" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl font-bold text-center mb-12 text-gray-800">TOP PARIWISATA</h1>
+            
+            <!-- Sliding Cards Container -->
+            <div class="cards-container mb-8">
+                <div class="sliding-cards">
+                    <!-- First set of cards -->
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Sam Poo Kong temple complex with traditional Chinese architecture" class="w-full h-48 object-cover" src="spkg.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Sam Poo Kong</h3>
+                            <p class="text-gray-600 mt-2">Klenteng bersejarah peninggalan Laksamana Cheng Ho dengan arsitektur Tiongkok yang megah</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Pasar Semawis night market with colorful lights and food stalls" class="w-full h-48 object-cover" src="psm.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Pasar Semawis</h3>
+                            <p class="text-gray-600 mt-2">Pasar malam legendaris dengan berbagai kuliner khas Semarang dan suasana yang meriah</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Masjid Agung Jawa Tengah with grand Islamic architecture and minarets" class="w-full h-48 object-cover" src="majt.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Masjid Agung Jawa Tengah</h3>
+                            <p class="text-gray-600 mt-2">Masjid megah dengan arsitektur Islam modern dan menara yang menjulang tinggi</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Kota Lama Semarang with Dutch colonial buildings and cobblestone streets" class="w-full h-48 object-cover" src="kl.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Kota Lama</h3>
+                            <p class="text-gray-600 mt-2">Kawasan bersejarah dengan bangunan kolonial Belanda yang memukau dan penuh cerita</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Lawang Sewu historic building with thousand doors and colonial architecture" class="w-full h-48 object-cover" src="lw.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Lawang Sewu</h3>
+                            <p class="text-gray-600 mt-2">Bangunan bersejarah dengan seribu pintu dan jendela, ikon arsitektur kolonial Semarang</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Gedung Songo Hindu temple complex on mountain with ancient stone structures" class="w-full h-48 object-cover" src="ca.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Gedong Songo</h3>
+                            <p class="text-gray-600 mt-2">Kompleks candi Hindu kuno dengan pemandangan gunung yang menakjubkan dan sejuk</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Pantai Marina beach with golden sunset and calm waters" class="w-full h-48 object-cover" src="pm.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Pantai Marina</h3>
+                            <p class="text-gray-600 mt-2">Pantai cantik dengan sunset yang memukau dan suasana romantis di tepi laut</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Masjid Agung Jawa Tengah interior with beautiful Islamic patterns and dome" class="w-full h-48 object-cover" src="cu.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Cimory On The Valley</h3>
+                            <p class="text-gray-600 mt-2">Hawa sejuk perbukitan dan indahnya pemandangan di sekelilingnya juga menjadi kelebihan dari tempat wisata ini.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Dusun Semilir eco tourism with lush green nature and traditional village atmosphere" class="w-full h-48 object-cover" src="ds.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Dusun Semilir</h3>
+                            <p class="text-gray-600 mt-2">Wisata alam dengan pemandangan hijau yang asri, udara sejuk dan suasana pedesaan</p>
+                        </div>
+                    </div>
+
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Dusun Semilir eco tourism with lush green nature and traditional village atmosphere" class="w-full h-48 object-cover" src="mr.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Museum Ranggawarsita</h3>
+                            <p class="text-gray-600 mt-2">Museum Ranggawarsita memiliki berbagai koleksi menarik yang menggambarkan sejarah peradaban manusia dari zaman batu.</p>
+                        </div>
+                    </div>
+
+                    <!-- Duplicate set of cards for seamless loop -->
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Sam Poo Kong temple complex with traditional Chinese architecture" class="w-full h-48 object-cover" src="spkg.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Sam Poo Kong</h3>
+                            <p class="text-gray-600 mt-2">Klenteng bersejarah peninggalan Laksamana Cheng Ho dengan arsitektur Tiongkok yang megah</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Pasar Semawis night market with colorful lights and food stalls" class="w-full h-48 object-cover" src="psm.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Pasar Semawis</h3>
+                            <p class="text-gray-600 mt-2">Pasar malam legendaris dengan berbagai kuliner khas Semarang dan suasana yang meriah</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Masjid Agung Jawa Tengah with grand Islamic architecture and minarets" class="w-full h-48 object-cover" src="majt.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Masjid Agung Jateng</h3>
+                            <p class="text-gray-600 mt-2">Masjid megah dengan arsitektur Islam modern dan menara yang menjulang tinggi</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Kota Lama Semarang with Dutch colonial buildings and cobblestone streets" class="w-full h-48 object-cover" src="kl.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Kota Lama</h3>
+                            <p class="text-gray-600 mt-2">Kawasan bersejarah dengan bangunan kolonial Belanda yang memukau dan penuh cerita</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Lawang Sewu historic building with thousand doors and colonial architecture" class="w-full h-48 object-cover" src="lw.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Lawang Sewu</h3>
+                            <p class="text-gray-600 mt-2">Bangunan bersejarah dengan seribu pintu dan jendela, ikon arsitektur kolonial Semarang</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Gedung Songo Hindu temple complex on mountain with ancient stone structures" class="w-full h-48 object-cover" src="ca.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Gedong Songo</h3>
+                            <p class="text-gray-600 mt-2">Kompleks candi Hindu kuno dengan pemandangan gunung yang menakjubkan dan sejuk</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Pantai Marina beach with golden sunset and calm waters" class="w-full h-48 object-cover" src="pm.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Pantai Marina</h3>
+                            <p class="text-gray-600 mt-2">Pantai cantik dengan sunset yang memukau dan suasana romantis di tepi laut</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Masjid Agung Jawa Tengah interior with beautiful Islamic patterns and dome" class="w-full h-48 object-cover" src="cu.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Cimory On The Valley</h3>
+                            <p class="text-gray-600 mt-2">Hawa sejuk perbukitan dan indahnya pemandangan di sekelilingnya juga menjadi kelebihan dari tempat wisata ini.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Dusun Semilir eco tourism with lush green nature and traditional village atmosphere" class="w-full h-48 object-cover" src="ds.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Dusun Semilir</h3>
+                            <p class="text-gray-600 mt-2">Wisata alam dengan pemandangan hijau yang asri, udara sejuk dan suasana pedesaan</p>
+                        </div>
+                    </div>
+
+                    <div class="card-item bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <img alt="Dusun Semilir eco tourism with lush green nature and traditional village atmosphere" class="w-full h-48 object-cover" src="mr.jpg"/>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold text-gray-800">Museum Ranggawarsita</h3>
+                            <p class="text-gray-600 mt-2">Museum Ranggawarsita memiliki berbagai koleksi menarik yang menggambarkan sejarah peradaban manusia dari zaman batu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- KULINER -->
+<section id="kuliner" class="py-12" style="background-color:#F59E0B;">
+  <div class="container mx-auto px-6">
+    <h1 class="text-4xl font-bold text-center text-white mb-8">KULINER</h1>
+    <div class="rounded-lg shadow-lg overflow-hidden" style="background-color:#FBBF24;">
+      <table class="min-w-full border-collapse">
+        <thead>
+          <tr>
+            <th class="py-3 px-4 text-left font-bold" style="background-color:#FEF3C7; color:#000;">Nama Kuliner</th>
+            <th class="py-3 px-4 text-left font-bold" style="background-color:#FEF3C7; color:#000;">Deskripsi</th>
+            <th class="py-3 px-4 text-left font-bold" style="background-color:#FEF3C7; color:#000;">Harga</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background-color:#FBBF24;">
+            <td class="py-3 px-4 text-white">Tahu Gimbal</td>
+            <td class="py-3 px-4 text-white">Tahu Gimbal yang berisi tahu, saus kacang, gimbal serta tauge khas Semarang</td>
+            <td class="py-3 px-4 text-white">Rp 25.000</td>
+          </tr>
+          <tr style="background-color:#FBBF24;">
+            <td class="py-3 px-4 text-white">Lumpia Semarang</td>
+            <td class="py-3 px-4 text-white">Jajanan khas Semarang berisi rebung, telur, udang dan dilapisi kulit lumpia</td>
+            <td class="py-3 px-4 text-white">Rp 20.000</td>
+          </tr>
+          <tr style="background-color:#FBBF24;">
+            <td class="py-3 px-4 text-white">Wingko Babat</td>
+            <td class="py-3 px-4 text-white">Kue khas Semarang terbuat dari kelapa, tepung ketan, gula</td>
+            <td class="py-3 px-4 text-white">Rp 10.000</td>
+          </tr>
+          <tr style="background-color:#FBBF24;">
+            <td class="py-3 px-4 text-white">Roti Gandjel Rel</td>
+            <td class="py-3 px-4 text-white">Roti manis khas Semarang berbumbu rempah</td>
+            <td class="py-3 px-4 text-white">Rp 15.000</td>
+          </tr>
+          <tr style="background-color:#FBBF24;">
+            <td class="py-3 px-4 text-white">Bandeng Presto</td>
+            <td class="py-3 px-4 text-white">Ikan bandeng tanpa duri yang dimasak presto</td>
+            <td class="py-3 px-4 text-white">Rp 22.000</td>
+          </tr>
+          <tr style="background-color:#FBBF24;">
+            <td class="py-3 px-4 text-white">Wedang Tahu</td>
+            <td class="py-3 px-4 text-white">Minuman yang berisi tahu sutra dan disajikan dalam kuah jahe manis dan gurih. </td>
+            <td class="py-3 px-4 text-white">Rp 15.000</td>
+          </tr>
+          <tr style="background-color:#FBBF24;">
+            <td class="py-3 px-4 text-white">Es Pankuk</td>
+            <td class="py-3 px-4 text-white">Berisi es krim, pancake tipis, potongan roti tawar, dan agar-agar dan kuah susu. </td>
+            <td class="py-3 px-4 text-white">Rp 10.000</td>
+          </tr>
+          <tr style="background-color:#FBBF24;">
+            <td class="py-3 px-4 text-white">Es Marem</td>
+            <td class="py-3 px-4 text-white">Berisi cincau, kolang-kaling, daging kelapa muda, cendol, dan kacang tanah sangrai. </td>
+            <td class="py-3 px-4 text-white">Rp 20.000</td>
+          </tr>
+          <tr style="background-color:#FBBF24;">
+            <td class="py-3 px-4 text-white">Jamu Jun</td>
+            <td class="py-3 px-4 text-white">Minuman rempah berisi bunga lawang, jahe, kayu manis, dan serai. </td>
+            <td class="py-3 px-4 text-white">Rp 10.000</td>
+          </tr>
+          <tr style="background-color:#FBBF24;">
+            <td class="py-3 px-4 text-white">Es Teh</td>
+            <td class="py-3 px-4 text-white">Minuman teh yang umum disajikan dingin dengan es batu dan gula pasir.</td>
+            <td class="py-3 px-4 text-white">Rp 5.000</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+    <!-- Pesan Section -->
+    <section id="pesan" class="py-16 bg-gradient-to-br from-blue-50 to-indigo-100">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl font-bold text-center mb-12 text-gray-800">Pesan Sekarang</h1>
+            
+            <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+                <!-- UBAH: Tambahkan action dan method untuk mengirim ke PHP -->
+                <form id="pesanForm" action="cetak.php" method="POST" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="nama" class="block text-gray-700 font-semibold mb-2">
+                                <i class="fas fa-user mr-2 text-blue-500"></i>Nama Lengkap
+                            </label>
+                            <!-- UBAH: Sesuaikan name dengan yang ada di PHP -->
+                            <input type="text" id="nama" name="nama" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300" 
+                                   placeholder="Masukkan nama lengkap">
+                        </div>
+                        
+                        <div>
+                            <label for="whatsapp" class="block text-gray-700 font-semibold mb-2">
+                                <i class="fab fa-whatsapp mr-2 text-green-500"></i>No. WhatsApp
+                            </label>
+                            <!-- UBAH: Sesuaikan name dengan yang ada di PHP -->
+                            <input type="tel" id="whatsapp" name="wa" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300" 
+                                   placeholder="08xxxxxxxxxx">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="tempat_wisata" class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-map-marker-alt mr-2 text-red-500"></i>Kunjungan Tempat Wisata
+                        </label>
+                        <!-- UBAH: Sesuaikan name dan tambahkan harga pada value -->
+                        <select id="tempat_wisata" name="tempat" required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300">
+                            <option value="">Pilih Tempat Wisata</option>
+                            <option value="Sam Poo Kong - Rp 50.000">Sam Poo Kong - Rp 50.000</option>
+                            <option value="Pasar Semawis - Rp 25.000">Pasar Semawis - Rp 25.000</option>
+                            <option value="Masjid Agung Jateng - Rp 15.000">Masjid Agung Jateng - Rp 15.000</option>
+                            <option value="Kota Lama - Rp 20.000">Kota Lama - Rp 20.000</option>
+                            <option value="Lawang Sewu - Rp 30.000">Lawang Sewu - Rp 30.000</option>
+                            <option value="Gedong Songo - Rp 35.000">Gedong Songo - Rp 35.000</option>
+                            <option value="Pantai Marina - Rp 25.000">Pantai Marina - Rp 25.000</option>
+                            <option value="Cimory On The Valley - Rp 40.000">Cimory On The Valley - Rp 40.000</option>
+                            <option value="Dusun Semilir - Rp 30.000">Dusun Semilir - Rp 30.000</option>
+                            <option value="Museum Ranggawarsita - Rp 15.000">Museum Ranggawarsita - Rp 15.000</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="makanan" class="block text-gray-700 font-semibold mb-2">
+                                <i class="fas fa-utensils mr-2 text-orange-500"></i>Pilihan Makanan
+                            </label>
+                            <select id="makanan" name="makanan" required 
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300">
+                                <option value="">Pilih Makanan</option>
+                                <option value="Tahu Gimbal - Rp 25.000">Tahu Gimbal - Rp 25.000</option>
+                                <option value="Lumpia Semarang - Rp 20.000">Lumpia Semarang - Rp 20.000</option>
+                                <option value="Wingko Babat - Rp 10.000">Wingko Babat - Rp 10.000</option>
+                                <option value="Roti Gandjel Rel - Rp 15.000">Roti Gandjel Rel - Rp 15.000</option>
+                                <option value="Bandeng Presto - Rp 22.000">Bandeng Presto - Rp 22.000</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="minuman" class="block text-gray-700 font-semibold mb-2">
+                                <i class="fas fa-glass-cheers mr-2 text-blue-500"></i>Pilihan Minuman
+                            </label>
+                            <select id="minuman" name="minuman" required 
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300">
+                                <option value="">Pilih Minuman</option>
+                                <option value="Wedang Tahu - Rp 15.000">Wedang Tahu - Rp 15.000</option>
+                                <option value="Es Pankuk - Rp 10.000">Es Pankuk - Rp 10.000</option>
+                                <option value="Es Marem - Rp 20.000">Es Marem - Rp 20.000</option>
+                                <option value="Jamu Jun - Rp 10.000">Jamu Jun - Rp 10.000</option>
+                                <option value="Es Teh - Rp 5.000">Es Teh - Rp 5.000</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center pt-6">
+                        <button type="submit" 
+                                class="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-bold py-4 px-12 rounded-full text-lg transition duration-300 transform hover:scale-105 shadow-lg">
+                            <i class="fas fa-paper-plane mr-2"></i>Pesan Sekarang
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <div class="text-2xl font-bold mb-4">
+                <span>SEMARANG</span><span class="text-red-500">an</span>
+            </div>
+            <p class="text-gray-400">Temukan keindahan Semarang bersama kami</p>
+            <div class="mt-4 space-x-4">
+                <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                    <i class="fab fa-facebook text-xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                    <i class="fab fa-twitter text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling untuk navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // HAPUS: JavaScript form handling yang lama, sekarang form akan dikirim ke PHP
+        // Biarkan form submit secara normal ke cetak.php
+
+        // Active navigation highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('text-red-600');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-red-600');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
